@@ -6,6 +6,21 @@ export function laToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Amer
 export function registrationOpen(s:Settings){const d=laToday();return !!s.enabled&&(!s.opens_on||s.opens_on<=d)&&(!s.closes_on||s.closes_on>=d);}
 export function remaining(t:Team){return Math.max(0,t.capacity-t.leader_slots-t.reserved);}
 export function teamState(t:Team,s:Settings){if(s.closes_on&&laToday()>s.closes_on)return "접수 종료";if(!registrationOpen(s)||!t.enabled)return "모집 준비 중";if(!remaining(t)||t.waiting)return t.waitlist?"대기 접수":"정원 마감";return remaining(t)<=3?"마감 임박":"모집 중";}
-export function dateRange(t:Team){return t.start_date&&t.end_date?t.start_date.slice(5).split("-").map(Number).join(".")+" ~ "+t.end_date.slice(5).split("-").map(Number).join("."):"추후 공지";}
+export function dateRange(team: Team, language: "ko" | "en" = "ko") {
+  const {start_date, end_date} = team;
+  const start = new Date(start_date + "T00:00:00Z");
+  const end = new Date(end_date + "T00:00:00Z");
+  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime())) {
+    return language === "en" ? "To be announced" : "추후 공지";
+  }
+  const weekdays = language === "en"
+    ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    : ["일", "월", "화", "수", "목", "금", "토"];
+  const label = (date: Date, showMonth: boolean) =>
+    (showMonth ? (date.getUTCMonth() + 1) + "/" : "") +
+    date.getUTCDate() + "(" + weekdays[date.getUTCDay()] + ")";
+  if (start_date === end_date) return label(start, true);
+  return label(start, true) + "~" + label(end, start_date.slice(0, 7) !== end_date.slice(0, 7));
+}
 
 export function phoneLink(contact:string){const phone=contact.match(/(?:\+1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/);return phone?"tel:"+phone[0].replace(/[^+\d]/g,""):null;}
