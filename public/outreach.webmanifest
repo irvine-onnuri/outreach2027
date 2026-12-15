@@ -1,0 +1,22 @@
+{
+  "name": "Outreach",
+  "short_name": "Outreach",
+  "lang": "ko",
+  "start_url": "/outreach2027/",
+  "scope": "/outreach2027/",
+  "display": "standalone",
+  "background_color": "#153758",
+  "theme_color": "#153758",
+  "icons": [
+    {
+      "src": "outreach-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "outreach-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
