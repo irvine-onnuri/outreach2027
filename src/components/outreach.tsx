@@ -1,33 +1,14 @@
 "use client";
 import {useEffect,useRef,useState,FormEvent,type ReactNode} from "react";
-import {ArrowUpRight,ArrowRight,CalendarDays,Users,Check,Plus,X,ShieldCheck,Info,Search,MapPin,Phone,Globe,Eye,EyeOff} from "lucide-react";
+import {ArrowUpRight,ArrowRight,CalendarDays,Users,Check,Plus,X,ShieldCheck,Info,Search,Phone,Globe,Eye,EyeOff} from "lucide-react";
 import ParticipantFields from "@/components/participant-fields";
 import {LanguageProvider,useLanguage} from "@/components/language";
+import {DestinationFlags} from "./destination-flags";
 import MissionMap from "@/components/mission-map";
 import {Team,Settings,teamState,registrationOpen,remaining,dateRange,statusLabel,phoneLink} from "@/lib/catalog";
 export async function api(path:string,data?:unknown){const r=await fetch("https://irvine-outreach-2027.younsang09.chatgpt.site"+path,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{cache:"no-store"}),j:any=await r.json();if(!r.ok)throw new Error(j.error||"다시 시도해 주세요.");return j;}
-const destinations = [
-  ["도미니카", "do", "도미니카 공화국", "Dominican Republic"],
-  ["제주", "kr", "대한민국", "South Korea"],
-  ["일본", "jp", "일본", "Japan"],
-  ["폴란드", "pl", "폴란드", "Poland"],
-  ["콜롬비아", "co", "콜롬비아", "Colombia"],
-  ["튀니지", "tn", "튀니지", "Tunisia"],
-  ["니콰라과", "ni", "니콰라과", "Nicaragua"],
-  ["페루", "pe", "페루", "Peru"],
-] as const;
-
-function DestinationFlags({name}:{name:string}) {
-  const {l}=useLanguage();
-  const countries=destinations.filter(([place])=>name.includes(place));
-  if(!countries.length) return <MapPin size={20}/>;
-  return <span className="destination-flags">{countries.map(([,code,ko,en])=>
-    <img key={code} src={`/outreach2027/flags/${code}.svg`} width="26" height="20" alt={l(ko,en)}/>
-  )}</span>;
-}
-
 export function Brand(){const {l}=useLanguage();return <a href="/outreach2027/" className="brand" aria-label={l("얼바인 온누리교회 아웃리치 홈","Irvine Onnuri Church Outreach home")}><img className="church-logo" src="/outreach2027/onnuri-irvine-logo.png" alt={l("얼바인 온누리교회 로고","Irvine Onnuri Church logo")} width="1196" height="1536"/><span>{l("얼바인 온누리교회","Irvine Onnuri Church")}<small>2027 SUMMER OUTREACH</small></span></a>;}
-export function Modal({title,children,onClose}:{title:string;children:ReactNode;onClose:()=>void}){const {l}=useLanguage();const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{ref.current?.showModal();},[]);return <dialog ref={ref} className="modal" onCancel={onClose}><div className="modal-head"><h2>{title}</h2><button className="icon-btn" aria-label={l("닫기","Close")} onClick={onClose}><X/></button></div><div className="modal-body">{children}</div></dialog>;}
+export function Modal({title,children,onClose}:{title:ReactNode;children:ReactNode;onClose:()=>void}){const {l}=useLanguage();const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{ref.current?.showModal();},[]);return <dialog ref={ref} className="modal" onCancel={onClose}><div className="modal-head"><h2>{title}</h2><button className="icon-btn" aria-label={l("닫기","Close")} onClick={onClose}><X/></button></div><div className="modal-body">{children}</div></dialog>;}
 export function download(name:string,text:string,type="text/plain;charset=utf-8"){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 export default function Outreach(){return <LanguageProvider><OutreachPage/></LanguageProvider>;}
 function OutreachPage(){
@@ -65,7 +46,7 @@ function OutreachPage(){
  <div className="table-foot"><span>{l("* 참가비는 사역지 상황에 따라 변동될 수 있습니다.","* Costs may change depending on local ministry needs.")}</span><span>{l("정원은 교역자 배정 후 참가자 모집 인원으로 표시됩니다.","Available capacity excludes seats allocated to pastors.")}</span></div></section>
 </main>
  <footer><div className="wrap footer-inner"><Brand/><div><p>2027 SUMMER OUTREACH</p><small>{settings?.contact?<a href={phoneLink(settings.contact)||undefined}>{t(settings.contact)}</a>:l("신청 문의 연락처는 모집 시작 시 안내합니다.","Contact information will be available when registration opens.")}</small></div><a className="admin-link" href="https://irvine-outreach-2027.younsang09.chatgpt.site/admin">{l("관리자","Admin")}</a></div></footer>
- {current&&settings&&<Modal title={t(current.community)+" · "+t(current.name)} onClose={()=>setSelected(null)}><ApplyForm team={current} settings={settings} onDone={refresh}/></Modal>}{lookup&&<Modal title={l("내 신청 조회","My application")} onClose={()=>setLookup(false)}><ReceiptLookup onChange={refresh}/></Modal>}</>;
+ {current&&settings&&<Modal title={<span className="flag-title"><span className="round-flag" aria-hidden="true"><DestinationFlags name={current.name}/></span><span>{t(current.community)} · {t(current.name)}</span></span>} onClose={()=>setSelected(null)}><ApplyForm team={current} settings={settings} onDone={refresh}/></Modal>}{lookup&&<Modal title={l("내 신청 조회","My application")} onClose={()=>setLookup(false)}><ReceiptLookup onChange={refresh}/></Modal>}</>;
 }
 function PasswordField({newPassword=false}:{newPassword?:boolean}){
  const {l}=useLanguage();const [visible,setVisible]=useState(false);
