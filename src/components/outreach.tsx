@@ -13,6 +13,7 @@ const destinations = [
   ["폴란드", "pl", "폴란드", "Poland"],
   ["콜롬비아", "co", "콜롬비아", "Colombia"],
   ["튀니지", "tn", "튀니지", "Tunisia"],
+  ["니콰라과", "ni", "니콰라과", "Nicaragua"],
   ["페루", "pe", "페루", "Peru"],
 ] as const;
 
@@ -35,6 +36,15 @@ function OutreachPage(){
  async function refresh(){try{setData(await api("/api/catalog"));setError("");}catch(e){setError((e as Error).message);}}
  useEffect(()=>{refresh();const timer=setInterval(()=>{if(!document.hidden)refresh();},60000);return()=>clearInterval(timer);},[]);
  const teams=data?.teams||[],settings=data?.settings,open=settings?registrationOpen(settings):false;
+ // Re-render at the opening boundary even if the catalog refresh is still pending.
+ const [,setClock]=useState(0);
+ useEffect(()=>{
+   if (!settings?.enabled || !settings.opens_on || open) return;
+   const check=()=>{ if(registrationOpen(settings))setClock(Date.now()); };
+   const timer=setInterval(check, 500);
+   document.addEventListener("visibilitychange",check);
+   return ()=>{clearInterval(timer);document.removeEventListener("visibilitychange",check);};
+ },[settings,open]);
  const current=selected?teams.find(t=>t.id===selected.id)||selected:null;
  return <><header className="header"><div className="wrap header-inner"><Brand/><nav>
  <a href="#teams" className="nav-apply">{l("신청하기","Apply")}</a>
