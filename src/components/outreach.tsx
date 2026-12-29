@@ -5,7 +5,7 @@ import ParticipantFields from "@/components/participant-fields";
 import {LanguageProvider,useLanguage} from "@/components/language";
 import {DestinationFlags} from "./destination-flags";
 import MissionMap from "@/components/mission-map";
-import {Team,Settings,teamState,registrationOpen,remaining,dateRange,statusLabel,phoneLink} from "@/lib/catalog";
+import {Team,Settings,teamState,registrationOpen,laToday,remaining,dateRange,statusLabel,phoneLink} from "@/lib/catalog";
 export async function api(path:string,data?:unknown){const r=await fetch("https://irvine-outreach-2027.younsang09.chatgpt.site"+path,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{cache:"no-store"}),j:any=await r.json();if(!r.ok)throw new Error(j.error||"다시 시도해 주세요.");return j;}
 export function Brand(){const {l}=useLanguage();return <a href="/outreach2027/" className="brand" aria-label={l("얼바인 온누리교회 아웃리치 홈","Irvine Onnuri Church Outreach home")}><img className="church-logo" src="/outreach2027/onnuri-irvine-logo.png" alt={l("얼바인 온누리교회 로고","Irvine Onnuri Church logo")} width="1196" height="1536"/><span>{l("얼바인 온누리교회","Irvine Onnuri Church")}<small>2027 SUMMER OUTREACH</small></span></a>;}
 export function Modal({title,children,onClose}:{title:ReactNode;children:ReactNode;onClose:()=>void}){const {l}=useLanguage();const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{ref.current?.showModal();},[]);return <dialog ref={ref} className="modal" onCancel={onClose}><div className="modal-head"><h2>{title}</h2><button className="icon-btn" aria-label={l("닫기","Close")} onClick={onClose}><X/></button></div><div className="modal-body">{children}</div></dialog>;}
@@ -26,6 +26,7 @@ function OutreachPage(){
    document.addEventListener("visibilitychange",check);
    return ()=>{clearInterval(timer);document.removeEventListener("visibilitychange",check);};
  },[settings,open]);
+ const showOpening=!!settings?.opens_on && !open && laToday()<settings.opens_on;
  const current=selected?teams.find(t=>t.id===selected.id)||selected:null;
  return <><header className="header"><div className="wrap header-inner"><Brand/><nav>
  <a href="#teams" className="nav-apply">{l("신청하기","Apply")}</a>
@@ -36,7 +37,14 @@ function OutreachPage(){
  <section className="wrap stats" aria-label={l("모집 요약","Registration overview")}><div><span>{l("아웃리치 팀","Outreach teams")}</span><strong>{data?teams.length:"—"}<small>{l("팀","teams")}</small></strong></div><div><span>{l("계획 정원 · 교역자 포함","Planned capacity · including pastors")}</span><strong>{data?teams.reduce((n,t)=>n+t.capacity,0):"—"}<small>{l("명","people")}</small></strong></div><div><span>{l("참가 확정","Confirmed participants")}</span><strong>{data?teams.reduce((n,t)=>n+t.reserved,0):"—"}<small>{l("명","people")}</small></strong></div><div className="stat-note"><ShieldCheck size={25}/><p>{l("신청 완료 순으로 참가 확정","Participation confirmed in registration order")}<small>{l("정원이 차면 신청 순서대로 대기 접수됩니다.","When a team fills up, new applicants join its waitlist in order.")}</small></p></div></section>
  <section id="teams" className="wrap teams-section"><div className="section-heading"><div><div className="eyebrow muted">FIND YOUR NEXT STEP</div><h2>{l("우리의 발걸음이 향할 곳","Where we’re heading")}</h2><p>{l("일정과 공동체를 확인하고, 신청해주세요","Check the dates and communities, then apply.")}</p></div></div>
  {error&&<div className="error" role="alert">{t(error)}<button onClick={refresh}>{l("다시 불러오기","Try again")}</button></div>}
- {settings?.notice&&<div className="notice"><Info size={18}/><div>{t(settings.notice)}{(settings.opens_on||settings.closes_on)&&<small>{settings.opens_on&&l("신청 시작 ","Opens ")+settings.opens_on+" 00:00"}{settings.closes_on&&l(" · 마감 "," · Closes ")+settings.closes_on+" 23:59"} {l("(LA 현지시간)","(Los Angeles time)")}</small>}</div></div>}
+ {settings?.notice&&<div className="notice"><Info size={18}/><div>{t(settings.notice)}
+   {(showOpening||settings.closes_on)&&<small>
+     {showOpening&&l("신청 시작 ","Opens ")+settings.opens_on+" 00:00"}
+     {showOpening&&settings.closes_on&&" · "}
+     {settings.closes_on&&l("마감 ","Closes ")+settings.closes_on+" 23:59"}
+     {l(" (LA 현지시간)"," (Los Angeles time)")}
+   </small>}
+ </div></div>}
  <div className="filter-bar"><div className="filters" role="group" aria-label={l("공동체 필터","Filter by community")}>{["전체","성인","SHINE","프로미스","EM 연합"].map(f=><button key={f} className={f===filter?"active":""} onClick={()=>setFilter(f)}>{t(f)}{f==="전체"&&<span>{teams.length}</span>}</button>)}</div><span className="table-legend">{l("2027 여름 아웃리치","Summer Outreach 2027")}</span></div>
  <div className="team-table"><div className="table-head"><span>{l("선교지 / 공동체","Destination / Community")}</span><span>{l("아웃리치 일정","Outreach dates")}</span><span>{l("사역 내용","Ministry activities")}</span><span>{l("참가비","Cost")}</span><span>{l("모집 현황","Availability")}</span><span/></div>{!data&&!error&&<div className="loading">{l("팀 정보를 불러오고 있습니다…","Loading teams…")}</div>}{teams.filter(team=>filter==="전체"||(filter==="성인"?/^성인(?:\s|$)/.test(team.community):team.community===filter)).map((team,i)=>{const state=teamState(team,settings!);return <article className="team-row" key={team.id}>
  <div className="team-identity"><div className={"team-number tone-"+i%3}><DestinationFlags name={team.name}/></div><div><span className="community">{t(team.community)}</span><h3>{t(team.name)}</h3>{team.pastor&&<small className="team-pastor">{l("담당 · ","Pastor · ")}{t(team.pastor).replace(" (Pastor)","").replace(/^Pastor /,"")}</small>}</div></div>
