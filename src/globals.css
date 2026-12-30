@@ -503,3 +503,179 @@ html[lang=en] .map-destinations small{font-size:9px}
   .map-destinations .round-flag{width:24px;height:24px}
 }
 @media (max-width:370px){.map-destinations{grid-template-columns:1fr}}
+
+/* Public registration typography. Keep the admin workspace independent. */
+.header:has(nav),main:has(#teams),footer,footer~.modal{
+  --muted:#405571;--ink:#102947;--line:#cdd9e8;color:var(--ink);
+  line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;
+}
+.header:has(nav) .brand,footer .brand{font-size:1.16rem;line-height:1.4}
+.header:has(nav) .brand small,footer .brand small{font-size:.75rem;font-weight:600;letter-spacing:.09em}
+.header nav,.header nav button{font-size:1rem;font-weight:700}
+.header nav>a.nav-apply:first-child,.header nav button{display:flex;align-items:center;min-height:44px}
+.hero-copy .eyebrow,.teams-section .eyebrow{font-size:.83rem;letter-spacing:.14em;color:var(--brand)}
+.hero-copy>p{max-width:none;font-size:1.125rem;line-height:1.8;color:#293f5e}
+.hero-copy>.primary{font-size:1.08rem;min-height:52px;padding:13px 22px;font-weight:700}
+.hero-meta{font-size:.875rem;color:#304b6a;letter-spacing:0;font-weight:600;flex-wrap:wrap;margin-top:22px}
+.status-dot{width:8px;height:8px;background:var(--blue)}
+.mission-map-heading h2{font-size:1.625rem}
+.map-destinations{padding-inline:0;column-gap:13px;row-gap:19px}
+.map-destinations li{align-items:flex-start}
+.map-destinations .round-flag{margin-top:2px}
+.map-destinations .destination-name{font-size:1.025rem;font-weight:700;letter-spacing:-.015em}
+html .map-destinations li small,html[lang=en] .map-destinations li small{font-size:.875rem;color:#dfedff}
+.map-caption{font-size:.875rem;color:#edf6ff;flex-wrap:wrap}
+.map-caption>span:last-child{font-size:.75rem;letter-spacing:.05em;color:#d3e7ff}
+.map-destination text{font-size:19px}
+.map-origin text{font-size:18px}
+.map-origin .origin-korean{font-size:16px;fill:#e5f2ff}
+html[lang=en] .map-destination text{font-size:14px;letter-spacing:-.25px}
+.stats>div>span,.stats strong small{font-size:.96rem;color:#334c6b;font-weight:600}
+.stats strong{font-size:2.125rem;font-weight:700;color:var(--brand)}
+.stat-note p{font-size:1rem}
+.stat-note small,.table-foot,.table-legend{font-size:.9rem;line-height:1.65;color:var(--muted)}
+.teams-section .section-heading h2{font-size:clamp(1.65rem,3vw,2.1rem)}
+.teams-section .section-heading p{font-size:1.065rem}
+.teams-section>.notice{padding:19px 22px;background:#e9f2ff;border-color:#c2d8f3;border-left:5px solid var(--brand);font-size:1.065rem;line-height:1.65}
+.teams-section>.notice svg{color:var(--brand);margin-top:4px;width:21px;height:21px}
+.teams-section>.notice small{font-size:1.25rem;font-weight:750;color:#06377b;line-height:1.45;margin-top:7px;font-variant-numeric:tabular-nums}
+.filters button{color:#243f62;font-weight:600;font-size:1rem;min-height:44px}
+.filters button span{font-size:.9rem;opacity:1}
+.table-head{font-size:.94rem;color:#203957;font-weight:700;background:#e8eff8}
+.team-row .community,.team-row .team-pastor,.team-fee small,.team-date small,.mobile-ministry-label{font-size:.91rem;letter-spacing:0;color:#384f6e;line-height:1.45}
+.team-row .community,.mobile-ministry-label{font-weight:700;color:var(--brand)}
+.team-row .team-identity{gap:12px}
+.team-row .team-identity h3,html[lang=en] .team-row .team-identity h3{font-size:1.32rem;font-weight:750;letter-spacing:-.035em;text-wrap:balance}
+.team-row .team-date,.team-row .team-fee{font-size:1rem;font-weight:650;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.team-date svg{color:var(--brand);width:18px;height:18px;flex:none}
+.team-ministry{font-size:1rem;color:#243e60;line-height:1.65}
+.team-capacity .badge,footer~.modal .badge{font-size:.875rem;font-weight:700;color:#314966;background:#eef2f7;border-color:#d0dbe9}
+.team-capacity .badge.blue,footer~.modal .badge.blue{background:#dbeeff;color:#064788;border-color:#b9d9fa}
+.team-capacity .badge.amber{color:#77440c;background:#fff1cc;border-color:#ebd49c}
+.team-capacity .capacity-label,.capacity-label>span{font-size:.96rem;color:#183456;font-weight:600;line-height:1.45}
+.capacity-label small{font-size:.9rem;color:#80480d;flex-basis:100%}
+.team-capacity .progress{height:5px}
+.team-action{font-size:1rem;font-weight:700;gap:6px;min-height:45px;padding:8px;color:var(--brand);border-color:#99b2d0;background:#f4f8fe;line-height:1.4}
+.team-action svg{flex:none}
+.team-action:hover,.team-action.is-open{color:#fff}
+.teams-section :is(.loading,.error),footer~.modal .error{font-size:1rem}
+footer .footer-inner small,footer .admin-link{font-size:.94rem;color:var(--muted)}
+footer .footer-inner p{font-size:.82rem;color:var(--muted)}
+footer .brand,footer .admin-link{flex:none}
+
+/* Application, receipt and lookup dialogs */
+footer~.modal{width:min(720px,calc(100% - 24px));max-height:92dvh}
+footer~.modal .modal-head h2{font-size:1.4rem}
+footer~.modal .icon-btn{flex:none;min-width:38px;min-height:38px}
+footer~.modal :is(.team-contact-box,.detail-description,.notice,.help,label,.community-fieldset legend,.lookup-result p,.receipt-success>p,.code-box p,.text-btn){font-size:1rem;line-height:1.65;color:#203957}
+footer~.modal :is(.notice small,.field-help,.form-section-title h3 span,.detail-overview span,.team-contact-box>span,.check-inline){font-size:.925rem;line-height:1.55;color:var(--muted)}
+footer~.modal :is(.detail-overview strong,.team-contact-box strong,.code-box strong,.person-card-heading strong){font-size:1.04rem;font-weight:700}
+footer~.modal :is(.ministry-section h3,.application-form h3){font-size:1.2rem}
+footer~.modal :is(.primary,.secondary,.danger){font-size:1.04rem;font-weight:700;min-height:46px}
+footer~.modal input,footer~.modal textarea{font-size:1rem;border-color:#a2b4cc;min-width:0}
+footer~.modal input::placeholder,footer~.modal textarea::placeholder{color:#53657e;opacity:1}
+footer~.modal fieldset{min-width:0}
+footer~.modal fieldset:disabled{opacity:1}
+footer~.modal input:disabled{background:#eef2f6;color:#425670;opacity:1}
+footer~.modal .primary:disabled{opacity:1;background:#465f7b;color:white}
+footer~.modal label>em,footer~.modal legend em,footer~.modal .check-label em{color:#903923}
+footer~.modal .community-option{font-size:.96rem;min-height:46px}
+footer~.modal input:is([type=radio],[type=checkbox]){width:18px;height:18px;flex:none}
+footer~.modal .receipt-success .eyebrow{font-size:.84rem}
+footer~.modal .team-contact-box{grid-template-columns:minmax(90px,auto) minmax(0,1fr)}
+footer~.modal .password-input button{top:50%;transform:translateY(-50%)}
+footer~.modal .password-input{margin-top:7px}
+footer~.modal .password-input input{margin:0}
+footer~.modal .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer~.modal .legacy-lookup{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1161px){
+ .team-row,.table-head{grid-template-columns:1.55fr minmax(195px,1.2fr) 1.65fr 1fr 1.06fr 123px;gap:16px}
+ .teams-section.wrap{max-width:1380px}
+ .team-row .team-date{white-space:normal}
+ .team-row .team-date span{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:1160px){
+ .teams-section .team-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:18px;border:0}
+ .teams-section .table-head{display:none}
+ .teams-section .team-row{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;gap:16px 12px;position:relative;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:22px}
+ .team-row .team-identity{grid-column:1/-1;grid-row:1}
+ .team-row .team-date{grid-column:1;grid-row:2;white-space:normal}
+ .team-row .team-fee{grid-column:2;grid-row:2;text-align:right}
+ .team-ministry{grid-column:1/-1;grid-row:3;align-self:stretch;padding:14px 0;border-block:1px solid var(--line)}
+ .team-row .mobile-ministry-label{display:block;margin-bottom:4px}
+ .team-row .team-capacity{grid-column:1;grid-row:4}
+ .team-row .team-capacity .badge{position:static}
+ .team-row .capacity-label{margin-top:6px}
+ .team-row .team-action{grid-column:2;grid-row:4;justify-self:end;width:auto;min-width:112px;padding-inline:12px}
+ .map-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .table-foot{display:grid;gap:6px}
+}
+@media(max-width:860px){
+ .header:has(nav){height:auto}
+ .header-inner:has(nav){flex-wrap:wrap;gap:10px;padding-block:15px}
+ .header nav{margin-left:auto;gap:18px}
+ .teams-section .team-table{grid-template-columns:1fr}
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-copy{padding:38px 0 18px}
+ .hero .mission-map{margin:12px 0 32px}
+ .map-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .table-legend{display:none}
+ .footer-inner{flex-direction:column;align-items:flex-start;gap:16px}
+ footer .admin-link{border:none;padding:0}
+}
+@media(max-width:640px){
+ .header-inner:has(nav){gap:8px;padding-block:12px 6px}
+ .header nav{width:100%;justify-content:space-between;gap:6px}
+ .header nav,.header nav button{font-size:.96rem}
+ .header nav .language-toggle{padding-left:9px!important}
+ .hero-copy>p{font-size:1.025rem}
+ .hero-copy>.primary{min-height:48px}
+ .hero-meta{font-size:.835rem;gap:6px}
+ .mission-map-heading h2{font-size:1.42rem}
+ .map-destinations{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:11px}
+ .map-destination text{font-size:24px}
+ .map-origin text{font-size:22px}
+ .map-origin .origin-korean{font-size:19px}
+ .stats{grid-template-columns:1fr 1.3fr 1fr;gap:12px}
+ .stats>div{display:flex;flex-direction:column;justify-content:space-between;padding-right:8px}
+ .stats>div:nth-child(3){border:0;padding:0}
+ .stats>div>span,.stats strong small{font-size:.86rem;line-height:1.45}
+ .stats strong{font-size:1.75rem}
+ .teams-section>.notice{padding:15px;gap:10px;font-size:1rem}
+ .teams-section>.notice small{font-size:1.15rem}
+ .filters{gap:4px}
+ .filters button{font-size:.95rem;padding:6px 11px}
+ .teams-section .team-row{padding:18px 16px}
+ footer~.modal .modal-head{padding:13px 16px}
+ footer~.modal .modal-head h2{font-size:1.24rem}
+ footer~.modal .modal-body{padding:16px}
+ footer~.modal .detail-overview{grid-template-columns:1fr;gap:12px}
+ footer~.modal .detail-overview>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+ footer~.modal .detail-overview span{margin:0}
+ footer~.modal .team-contact-box{grid-template-columns:1fr;gap:4px;padding:13px}
+ footer~.modal .team-contact-box>span:not(:first-child){margin-top:7px}
+ footer~.modal .form-grid,footer~.modal .community-options{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ .teams-section .team-row{grid-template-rows:auto auto auto auto auto;row-gap:11px}
+ .team-row .team-date{grid-column:1/-1}
+ .team-row .team-fee{grid-column:1/-1;grid-row:3;text-align:left}
+ .team-fee small,.team-date small{display:inline-block;margin:0 0 0 8px}
+ .team-row .team-ministry{grid-row:4}
+ .team-row .team-capacity,.team-row .team-action{grid-row:5}
+ .hero-meta{line-height:1.6}
+ .hero-meta .status-dot{display:none}
+ .hero-meta{display:block;text-wrap:balance}
+ .hero-meta .meta-divider{display:block;height:3px;visibility:hidden}
+ .teams-section>.notice{display:block}
+ .teams-section>.notice svg{display:none}
+ .header nav button svg{display:none}
+ .map-destinations .destination-name{font-size:.98rem}
+}
+@media(max-width:370px){
+ .wrap{padding-inline:14px}
+ .map-destinations{grid-template-columns:1fr}
+ .header nav,.header nav button{font-size:.875rem}
+ .team-row .team-action{min-width:92px;padding-inline:8px}
+ .hero h1{font-size:2.8rem}
+}
